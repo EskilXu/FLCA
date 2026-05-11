@@ -1,5 +1,7 @@
 # FLCA: Four-Layer Cognitive Architecture for LLM Hallucination
 
+**[English](README.md)** | [中文](README.zh-CN.md) | [日本語](README.ja.md)
+
 **Eskil Yufeng XU** · Expoundlabs · eskil@expoundlabs.io
 
 ---
@@ -43,16 +45,19 @@ Each dimension addresses a class of failure modes the others cannot. Interventio
 ## Repository Structure
 
 ```
-flca-hallucination/
+FLCA/
 │
-├── README.md
+├── README.md           ← English (this file)
+├── README.zh-CN.md     ← 中文
+├── README.ja.md        ← 日本語
 │
 ├── papers/
-│   ├── FLCA_paper_v3.md              # English — causal diagnostic framework
-│   ├── FLCA_intervention_v1.md       # English — normative intervention map
-│   ├── FLCA_intervention_cn.md       # 中文 — 干预版论文
-│   ├── FLCA_intervention_ja.md       # 日本語 — 介入版論文
-│   └── FLCA_methodology_cn.md        # 中文 — 推理架构与方法论说明
+│   ├── FLCA_paper_v3_EN.md            # English — causal diagnostic framework
+│   ├── FLCA_paper_v3_CN.md            # 中文 — 因果诊断框架
+│   ├── FLCA_paper_v3_JA.md            # 日本語 — 因果診断フレームワーク
+│   ├── FLCA_intervention_v1_EN.md     # English — normative intervention map
+│   ├── FLCA_intervention_v1_CN.md     # 中文 — 干预版论文
+│   └── FLCA_intervention_v1_JA.md     # 日本語 — 介入版論文
 │
 └── CHANGELOG.md
 ```
