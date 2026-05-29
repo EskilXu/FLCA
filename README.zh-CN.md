@@ -12,14 +12,19 @@
 
 ## 这是什么
 
-本仓库包含两篇关于 LLM 幻觉的姊妹论文，通过迭代式对抗性同行评议形成。两者共享同一诊断框架，但在认识论立场上**有意区分**。
+本仓库汇集了关于 LLM 幻觉的 FLCA 系列工作，通过迭代式对抗性同行评议形成。
+
+**最新论文 —— NeoPaper I（预印本 v1.6）。** *LLM Hallucination Is Not Random: Diagnosing Structural Failure and Managing Its Consequences*（幻觉并非随机：诊断结构性失败并管理其后果）将"诊断"线与"规范"线整合进同一篇手稿：四层架构、人类起源论、三个可证伪预测、以及成本敏感的对冲栈——并以四项独立的 2025–2026 评测研究（MIRROR、MEDLEY-BENCH、SaaS-Bench、MAST）作为佐证，每一项均已对照其 arXiv 记录核实。姊妹篇 **NeoPaper II**——*Intervening on Hallucination: Normative Design Rules and Empirical Grounding*——正在筹备中。
 
 | 论文 | 立场 | 核心问题 |
 |------|------|---------|
-| **FLCA v3** | 因果—诊断 | LLM 为什么会幻觉？ |
-| **FLCA Intervention v1** | 规范—处方 | 我们应如何系统性地管理幻觉？ |
+| **NeoPaper I（v1.6）** ⭐ *最新* | 诊断 + 对冲，整合版 | 幻觉为什么发生在它发生之处——又该如何管理？ |
+| FLCA v3 | 因果—诊断（脉络） | LLM 为什么会幻觉？ |
+| FLCA Intervention v1 | 规范—处方（脉络） | 我们应如何系统性地管理幻觉？ |
 
-两篇论文并非竞争关系。v3 提供理论深度以及与人类认知的双向映射。干预版论文则提供方法论上更严格的基础：其结构源自两个数学约束而非认知类比，并在干预结果层面（而非描述准确性层面）定义有效性。
+NeoPaper I 作为框架的当前陈述，取代了 v3 / Intervention v1 这一对论文；两篇早期论文作为已发表的脉络予以保留（见 `CHANGELOG.md`）。v3 提供理论深度以及与人类认知的双向映射；干预版论文提供方法论上更严格的基础：其结构源自两个数学约束而非认知类比，并在干预结果层面（而非描述准确性层面）定义有效性。
+
+**它是如何被打磨的。** 从 v1.0 → v1.6 的完整路径——逐轮 reviewer 发现、三处更深层的结构性修复、以及对每一条 2026 引用逐条对照 arXiv 记录的核实——都记录在 review 日志中（`papers/FLCA_NeoPaper_I_review_log.md`）。对于一篇专门论证"AI 会自信地编造看似有据的引用"的论文而言，核实自身参考文献是发布的硬性前提，而非事后补救。
 
 ---
 
@@ -52,10 +57,16 @@ FLCA/
 ├── README.ja.md        ← 日本語
 │
 ├── papers/
-│   ├── FLCA_paper_v3_EN.md            # English — causal diagnostic framework
+│   ├── FLCA_NeoPaper_I_v16_EN.md      # ⭐ English — 最新整合版论文（v1.6）
+│   ├── FLCA_NeoPaper_I_v16_EN.pdf     # 英文 PDF
+│   ├── FLCA_NeoPaper_I_v16_CN.pdf     # 中文 PDF
+│   ├── FLCA_NeoPaper_I_review_log.md  # Review 与修复过程日志（v1.0→v1.6）+ 引用核查
+│   ├── FLCA_NeoPaper_I_review_log.pdf # Review 日志（PDF）
+│   │
+│   ├── FLCA_paper_v3_EN.md            # English — 因果诊断框架（脉络）
 │   ├── FLCA_paper_v3_CN.md            # 中文 — 因果诊断框架
 │   ├── FLCA_paper_v3_JA.md            # 日本語 — 因果診断フレームワーク
-│   ├── FLCA_intervention_v1_EN.md     # English — normative intervention map
+│   ├── FLCA_intervention_v1_EN.md     # English — 规范干预图（脉络）
 │   ├── FLCA_intervention_v1_CN.md     # 中文 — 干预版论文
 │   └── FLCA_intervention_v1_JA.md     # 日本語 — 介入版論文
 │
@@ -145,9 +156,43 @@ FLCA 提出的是**规范性**主张，而非因果性主张：
 
 ---
 
+## 主要参考文献
+
+NeoPaper I 建立在一组理论锚点之上，并由近期实证研究佐证。完整书目见论文本身（`papers/FLCA_NeoPaper_I_v16_EN.md`）；此处列出承重条目。
+
+**理论锚点**
+
+- Kalai, A. T. & Vempala, S. S. (2024). *Calibrated language models must hallucinate.* ACM STOC, 160–170. —— 证明幻觉不可消除，确立"管理"而非"消除"的转向。
+- Pearl, J. (2000). *Causality.* Cambridge UP；Pearl, J. & Mackenzie, D. (2018). *The Book of Why.* Basic Books. —— 因果层级，证明 L1/L2/L3 功能不可还原。
+- Friston, K. (2010). *The free-energy principle.* Nature Reviews Neuroscience, 11(2):127–138. —— shallow vs grounded L1 区分的理论框架。
+- Hume, D. (1739). *A Treatise of Human Nature.* —— L4 不可还原的是/应基础（类比性使用）。
+- Bartlett, F. C. (1932). *Remembering.* Cambridge UP；Schacter, D. L. & Slotnick, S. D. (2004). *The cognitive neuroscience of memory distortion.* Neuron, 44(1):149–160. —— 记忆重构作为浮空图式的人类对应（替换早先 McAdams 1993 的误引）。
+- Kahneman, D. (2011). *Thinking, Fast and Slow.* FSG；Kruglanski, A. W. (1990). *Lay epistemic theory.* —— 为何 RLHF 无法弥合认识论关怀缺口。
+- Schölkopf, B., et al. (2021). *Toward causal representation learning.* Proc. IEEE, 109(5):612–634. —— C2 ≫ C1 证据。
+- Guo, C., et al. (2017). *On calibration of modern neural networks.* ICML. —— ECE 作为 L3 诊断指标。
+
+**近期实证佐证**（每一项均已对照其 arXiv 记录核实——见 review 日志）
+
+- **MIRROR** (2026), *A Hierarchical Benchmark for Metacognitive Calibration in Large Language Models*, arXiv:2604.19809 —— 16 个模型上普遍的组合性元认知失败（L3 缺失）。
+- **MEDLEY-BENCH** —— Abtahi, F., Karbalaie, A., Illueca-Fernandez, E. & Seoane, F. (2026), *Scale Buys Evaluation but Not Control in AI Metacognition*, arXiv:2604.16009 —— 评估随规模提升而控制不随之（L3 缺陷是结构性的）。
+- **SaaS-Bench** —— Shi, K., Li, Z., Ma, T., et al. (2026), *Can Computer-Use Agents Leverage Real-World SaaS to Solve Professional Workflows?*, arXiv:2605.15777 —— 真实部署中的错误级联（Limit 3）。
+- **MAST** —— Cemri, M., Pan, M. Z., Yang, S., et al. (2025), *Why do multi-agent LLM systems fail?*, arXiv:2503.13657 —— 7 个框架 1,600+ 条轨迹上的 14 种失败模式，在四个结构性根因下重读。
+
+> **关于引用完整性的说明。** 一次基于 web 的核查发现：若干 2026 引用的 arXiv ID 与数据均为真，但作者名/标题系统性出错——正是论文所诊断失败模式的活体标本（真实信源 + 编造的书目细节）。v1.6 已逐条修正，并在 §11 声明四项实证研究全部对照 arXiv 记录核实——把潜在的尴尬转化为可信度论据。
+
+---
+
 ## 引用
 
 ```bibtex
+@article{xu2026flca_neopaper1,
+  title   = {LLM Hallucination Is Not Random: Diagnosing Structural
+             Failure and Managing Its Consequences},
+  author  = {XU, Eskil Yufeng},
+  year    = {2026},
+  note    = {FLCA NeoPaper I. Preprint v1.6. Expoundlabs.}
+}
+
 @article{xu2026flca_v3,
   title   = {A Four-Layer Cognitive Architecture for Diagnosing and
              Hedging Structural Hallucination in Large Language Models},

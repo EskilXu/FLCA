@@ -2,7 +2,27 @@
 
 ## Evolution of the FLCA Framework
 
-This document records the intellectual trajectory of the FLCA project across three major revisions. Each revision was driven by a specific challenge. The progression is preserved here because the reasoning behind each shift is part of the scholarly record.
+This document records the intellectual trajectory of the FLCA project. Each revision was driven by a specific challenge. The progression is preserved here because the reasoning behind each shift is part of the scholarly record.
+
+---
+
+## NeoPaper I v1.6 — Consolidation and Citation Audit (2026-05)
+
+**Driving challenge:** The v3 and Intervention v1 papers carried the framework as two separate documents with distinct epistemological stances. A single, release-ready manuscript was needed — one whose every empirical claim and citation could survive scrutiny, given that the paper itself diagnoses confident fabrication of plausible-looking references.
+
+**Response:** Consolidate the diagnostic and normative lines into **NeoPaper I** — *LLM Hallucination Is Not Random: Diagnosing Structural Failure and Managing Its Consequences* — and harden it across six review rounds (v1.0 → v1.6).
+
+**Key changes:**
+- Single manuscript carrying the four-layer architecture, the human-origin thesis, three falsifiable predictions, and the cost-sensitive hedging stack (H0–H4)
+- **Pearl argument tightened** (fix B): training text supplies causal *testimony*, not verifiable causal *models* — so the system holds "Level-1 signal about others' Level-2 conclusions," making the Pearl barrier precise
+- **Two distinct "fours" disentangled** (fix C): the four psychological *origin pressures* are not in one-to-one correspondence with the four functional *layers*; the human-origin thesis explains the L3/L4 metacognitive-motivational deficits, the grounding argument explains the L1/L2 world-model/schema deficits
+- Limit 5 (maintenance cost) reclassified as design principle **P6**; "Four Structural Limits" + "Six Design Principles"
+- McAdams 1993 mis-citation replaced by Bartlett (1932) + Schacter & Slotnick (2004); SQ Magazine down-weighted behind Ji et al. (2023) as the academic anchor
+- **Line-by-line citation audit against arXiv.** Several 2026 citations had real arXiv IDs and matching data but systematically wrong author names / titles. All four empirical studies (MIRROR, MEDLEY-BENCH, SaaS-Bench, MAST) were corrected and §11 now states they were verified against their arXiv records. The full process is in `papers/FLCA_NeoPaper_I_review_log.md`.
+
+**Status:** Cleared the "preprint-ready" bar. Four deeper questions (naturalistic-evidence weighting, descriptive-vs-normative tension, matched-system confounds, the mature engineering counter-position) are deferred to the companion **NeoPaper II** (in preparation).
+
+**Relation to lineage:** NeoPaper I supersedes the v3 / Intervention v1 pair as the current statement of the framework. The earlier papers are retained below as the published lineage.
 
 ---
 

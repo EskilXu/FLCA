@@ -12,14 +12,19 @@
 
 ## What This Is
 
-This repository contains two companion papers on LLM hallucination, developed through iterative adversarial peer review. They share a diagnostic framework but take distinct epistemological positions—by design.
+This repository collects the FLCA work on LLM hallucination, developed through iterative adversarial peer review.
+
+**Latest paper — NeoPaper I (Preprint v1.6).** *LLM Hallucination Is Not Random: Diagnosing Structural Failure and Managing Its Consequences* consolidates the diagnostic and the normative lines into a single manuscript: the four-layer architecture, the human-origin thesis, three falsifiable predictions, and the cost-sensitive hedging stack — now backed by four independent 2025–2026 evaluation studies (MIRROR, MEDLEY-BENCH, SaaS-Bench, MAST), each verified against its arXiv record. The companion **NeoPaper II** — *Intervening on Hallucination: Normative Design Rules and Empirical Grounding* — is in preparation.
 
 | Paper | Position | Core question |
 |-------|----------|---------------|
-| **FLCA v3** | Causal-diagnostic | *Why* do LLMs hallucinate? |
-| **FLCA Intervention v1** | Normative-prescriptive | *How* do we manage hallucination systematically? |
+| **NeoPaper I (v1.6)** ⭐ *latest* | Diagnostic + hedging, consolidated | *Why* does hallucination happen where it does — and *how* do we manage it? |
+| FLCA v3 | Causal-diagnostic (lineage) | *Why* do LLMs hallucinate? |
+| FLCA Intervention v1 | Normative-prescriptive (lineage) | *How* do we manage hallucination systematically? |
 
-The two papers are not in competition. v3 provides theoretical depth and a bidirectional mapping to human cognition. The Intervention paper provides a methodologically stricter foundation: it derives its structure from two mathematical constraints rather than cognitive analogy, and defines validity at the level of intervention outcomes rather than descriptive accuracy.
+NeoPaper I supersedes the v3 / Intervention v1 pair as the current statement of the framework; the two earlier papers are retained as the published lineage (see `CHANGELOG.md`). v3 provides theoretical depth and a bidirectional mapping to human cognition; the Intervention paper provides a methodologically stricter foundation, derived from two mathematical constraints rather than cognitive analogy and defining validity at the level of intervention outcomes rather than descriptive accuracy.
+
+**How it was hardened.** The full path from v1.0 → v1.6 — round-by-round reviewer findings, three deeper structural fixes, and a line-by-line verification of every 2026 citation against its arXiv record — is documented in the review log (`papers/FLCA_NeoPaper_I_review_log.md`). For a paper that diagnoses *"AI confidently fabricates plausible-looking citations,"* verifying its own bibliography was a hard release precondition, not an afterthought.
 
 ---
 
@@ -52,10 +57,16 @@ FLCA/
 ├── README.ja.md        ← 日本語
 │
 ├── papers/
-│   ├── FLCA_paper_v3_EN.md            # English — causal diagnostic framework
+│   ├── FLCA_NeoPaper_I_v16_EN.md      # ⭐ English — latest consolidated paper (v1.6)
+│   ├── FLCA_NeoPaper_I_v16_EN.pdf     # English PDF
+│   ├── FLCA_NeoPaper_I_v16_CN.pdf     # 中文 PDF
+│   ├── FLCA_NeoPaper_I_review_log.md  # Review & revision log (v1.0→v1.6) + citation audit
+│   ├── FLCA_NeoPaper_I_review_log.pdf # Review log (PDF)
+│   │
+│   ├── FLCA_paper_v3_EN.md            # English — causal diagnostic framework (lineage)
 │   ├── FLCA_paper_v3_CN.md            # 中文 — 因果诊断框架
 │   ├── FLCA_paper_v3_JA.md            # 日本語 — 因果診断フレームワーク
-│   ├── FLCA_intervention_v1_EN.md     # English — normative intervention map
+│   ├── FLCA_intervention_v1_EN.md     # English — normative intervention map (lineage)
 │   ├── FLCA_intervention_v1_CN.md     # 中文 — 干预版论文
 │   └── FLCA_intervention_v1_JA.md     # 日本語 — 介入版論文
 │
@@ -145,9 +156,43 @@ Issues and pull requests are welcome.
 
 ---
 
+## Key References
+
+NeoPaper I rests on a set of theoretical anchors and is corroborated by recent empirical studies. The full bibliography lives in the paper itself (`papers/FLCA_NeoPaper_I_v16_EN.md`); the load-bearing entries are listed here.
+
+**Theoretical anchors**
+
+- Kalai, A. T. & Vempala, S. S. (2024). *Calibrated language models must hallucinate.* ACM STOC, 160–170. — proves hallucination is irreducible; grounds the shift from *eliminate* to *manage*.
+- Pearl, J. (2000). *Causality.* Cambridge UP; Pearl, J. & Mackenzie, D. (2018). *The Book of Why.* Basic Books. — causal hierarchy proving L1/L2/L3 are functionally irreducible.
+- Friston, K. (2010). *The free-energy principle.* Nature Reviews Neuroscience, 11(2):127–138. — framework for the shallow-vs-grounded L1 distinction.
+- Hume, D. (1739). *A Treatise of Human Nature.* — is/ought basis for L4 irreducibility (used analogically).
+- Bartlett, F. C. (1932). *Remembering.* Cambridge UP; Schacter, D. L. & Slotnick, S. D. (2004). *The cognitive neuroscience of memory distortion.* Neuron, 44(1):149–160. — memory reconstruction as the human analogue of the floating schema (replaces the earlier McAdams 1993 mis-citation).
+- Kahneman, D. (2011). *Thinking, Fast and Slow.* FSG; Kruglanski, A. W. (1990). *Lay epistemic theory.* — why RLHF cannot close the epistemic care gap.
+- Schölkopf, B., et al. (2021). *Toward causal representation learning.* Proc. IEEE, 109(5):612–634. — C2 ≫ C1 evidence.
+- Guo, C., et al. (2017). *On calibration of modern neural networks.* ICML. — ECE as the L3 diagnostic.
+
+**Recent empirical corroboration** (each verified against its arXiv record — see the review log)
+
+- **MIRROR** (2026), *A Hierarchical Benchmark for Metacognitive Calibration in Large Language Models*, arXiv:2604.19809 — universal compositional metacognition failure across 16 models (L3 absence).
+- **MEDLEY-BENCH** — Abtahi, F., Karbalaie, A., Illueca-Fernandez, E. & Seoane, F. (2026), *Scale Buys Evaluation but Not Control in AI Metacognition*, arXiv:2604.16009 — evaluation improves with scale, control does not (L3 deficit is structural).
+- **SaaS-Bench** — Shi, K., Li, Z., Ma, T., et al. (2026), *Can Computer-Use Agents Leverage Real-World SaaS to Solve Professional Workflows?*, arXiv:2605.15777 — error cascades in real deployments (Limit 3).
+- **MAST** — Cemri, M., Pan, M. Z., Yang, S., et al. (2025), *Why do multi-agent LLM systems fail?*, arXiv:2503.13657 — 14 failure modes across 1,600+ traces from seven frameworks, re-read under four structural root causes.
+
+> **Note on citation integrity.** A web-verified audit found that several 2026 citations had real arXiv IDs and matching data but systematically wrong author names / titles — a live specimen of the very failure mode the paper diagnoses (real source + fabricated bibliographic detail). v1.6 corrects each entry and states in §11 that all four empirical studies were verified against their arXiv records, turning a potential embarrassment into a credibility argument.
+
+---
+
 ## Citation
 
 ```bibtex
+@article{xu2026flca_neopaper1,
+  title   = {LLM Hallucination Is Not Random: Diagnosing Structural
+             Failure and Managing Its Consequences},
+  author  = {XU, Eskil Yufeng},
+  year    = {2026},
+  note    = {FLCA NeoPaper I. Preprint v1.6. Expoundlabs.}
+}
+
 @article{xu2026flca_v3,
   title   = {A Four-Layer Cognitive Architecture for Diagnosing and
              Hedging Structural Hallucination in Large Language Models},
